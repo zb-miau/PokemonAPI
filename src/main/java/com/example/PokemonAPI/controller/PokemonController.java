@@ -2,6 +2,7 @@ package com.example.PokemonAPI.controller;
 
 import com.example.PokemonAPI.model.Pokemon;
 import com.example.PokemonAPI.service.PokemonService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,12 +25,12 @@ public class PokemonController {
     }
 
     @PostMapping("/crear")
-    public Pokemon crearPokemon(@RequestBody Pokemon pokemon){
+    public Pokemon crearPokemon(@Valid @RequestBody Pokemon pokemon){
         return pokemonService.crearPokemon(pokemon);
     }
 
     @PutMapping("/{id}")
-    public Pokemon editarPokemon(@PathVariable Long id, @RequestBody Pokemon pokemon){
+    public Pokemon editarPokemon(@PathVariable Long id, @Valid @RequestBody Pokemon pokemon){
         return pokemonService.actualizarPokemonCompleto(id, pokemon);
     }
 
